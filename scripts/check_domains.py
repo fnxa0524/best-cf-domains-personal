@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
-"""Check seed domains still resolve to Cloudflare IPs; write EDT-format list."""
-import ipaddress, json, sys, urllib.parse, urllib.request
+"""Check seed domains still front Cloudflare; write EDT-format list.
+
+A domain counts as Cloudflare-fronted if either:
+  1. an A record falls in Cloudflare's published IPv4 ranges, or
+  2. an HTTPS request to it returns Cloudflare edge headers
+     (cf-ray / server: cloudflare). This catches enterprise/BYOIP
+     setups (e.g. shopify.com, cookiebot.com, www.tpg.com) whose IPs
+     are not in the public ranges but still terminate on CF edge.
+"""
+import ipaddress, json, ssl, sys, urllib.parse, urllib.request
 
 CF_IPS_URL = "https://www.cloudflare.com/ips-v4"
 
@@ -41,12 +49,38 @@ def resolves_to_cf(domain, nets):
             return True
     return False
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+def https_fronted_by_cf(domain):
+    """True if an HTTPS HEAD returns Cloudflare edge headers."""
+    opener = urllib.request.build_opener(_NoRedirect)
+    req = urllib.request.Request(
+        f"https://{domain}/", method="HEAD",
+        headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        resp = opener.open(req, timeout=15)
+        headers = resp.headers
+    except urllib.error.HTTPError as e:
+        headers = e.headers
+    except Exception:
+        return False
+    if headers is None:
+        return False
+    if headers.get("cf-ray"):
+        return True
+    return (headers.get("server") or "").strip().lower() == "cloudflare"
+
+def is_cf_fronted(domain, nets):
+    return resolves_to_cf(domain, nets) or https_fronted_by_cf(domain)
+
 def main():
     nets = cf_networks()
     seeds = [l.strip() for l in open("domains.txt") if l.strip() and not l.startswith("#")]
     ok, bad = [], []
     for d in seeds:
-        (ok if resolves_to_cf(d, nets) else bad).append(d)
+        (ok if is_cf_fronted(d, nets) else bad).append(d)
     with open("best-cf-domain.txt", "w") as f:
         for d in ok:
             f.write(f"{d}:443#优选 | {d}\n")
