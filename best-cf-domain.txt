@@ -1,3 +1,5 @@
+shopify.com:443#优选 | shopify.com
+cookiebot.com:443#优选 | cookiebot.com
 nexusmods.com:443#优选 | nexusmods.com
 bluehost.com:443#优选 | bluehost.com
 glassdoor.com:443#优选 | glassdoor.com
@@ -9,6 +11,7 @@ investor.apple.com:443#优选 | investor.apple.com
 store.epicgames.com:443#优选 | store.epicgames.com
 onetrust.com:443#优选 | onetrust.com
 www.visa.com:443#优选 | www.visa.com
+www.tpg.com:443#优选 | www.tpg.com
 cloudflare-eth.com:443#优选 | cloudflare-eth.com
 cloudflare.dev:443#优选 | cloudflare.dev
 cloudflare.net:443#优选 | cloudflare.net
@@ -26,3 +29,5 @@ cmcc.cloudflare.seeck.cn:443#优选 | cmcc.cloudflare.seeck.cn
 cucc.cloudflare.seeck.cn:443#优选 | cucc.cloudflare.seeck.cn
 icook.hk:443#优选 | icook.hk
 saas.sin.fan:443#优选 | saas.sin.fan
+frost29.cf.090227.xyz:443#优选 | frost29.cf.090227.xyz
+nrtcfdns.zone.id:443#优选 | nrtcfdns.zone.id
