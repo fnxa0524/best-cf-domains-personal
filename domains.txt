@@ -30,3 +30,6 @@ cmcc.cloudflare.seeck.cn
 cucc.cloudflare.seeck.cn
 icook.hk
 saas.sin.fan
+frost29.cf.090227.xyz
+nrtcfdns.zone.id
+nrt.xxxxxxx.nyc.mn
