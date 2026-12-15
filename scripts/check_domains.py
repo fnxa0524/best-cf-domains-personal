@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Check seed domains still resolve to Cloudflare IPs; write EDT-format list."""
+import ipaddress, json, sys, urllib.parse, urllib.request
+
+CF_IPS_URL = "https://www.cloudflare.com/ips-v4"
+
+FALLBACK = """173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22
+141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20
+197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13
+104.24.0.0/14 172.64.0.0/13 131.0.72.0/22""".split()
+
+def cf_networks():
+    try:
+        req = urllib.request.Request(CF_IPS_URL, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            lines = [l.strip() for l in r.read().decode().splitlines() if l.strip()]
+        if lines:
+            return [ipaddress.ip_network(l) for l in lines]
+    except Exception:
+        pass
+    return [ipaddress.ip_network(l) for l in FALLBACK]
+
+def doh_a(domain):
+    url = "https://dns.google/resolve?" + urllib.parse.urlencode({"name": domain, "type": "A"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        data = json.load(r)
+    return [a["data"] for a in data.get("Answer", []) if a.get("type") == 1]
+
+def resolves_to_cf(domain, nets):
+    try:
+        ips = doh_a(domain)
+    except Exception:
+        return False
+    for raw in ips:
+        try:
+            ip = ipaddress.ip_address(raw)
+        except ValueError:
+            continue
+        if any(ip in n for n in nets):
+            return True
+    return False
+
+def main():
+    nets = cf_networks()
+    seeds = [l.strip() for l in open("domains.txt") if l.strip() and not l.startswith("#")]
+    ok, bad = [], []
+    for d in seeds:
+        (ok if resolves_to_cf(d, nets) else bad).append(d)
+    with open("best-cf-domain.txt", "w") as f:
+        for d in ok:
+            f.write(f"{d}:443#优选 | {d}\n")
+    print(f"ok={len(ok)} dropped={len(bad)} {bad}")
+    if not ok:
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()
