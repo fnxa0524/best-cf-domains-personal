@@ -75,6 +75,9 @@ def https_fronted_by_cf(domain):
 def is_cf_fronted(domain, nets):
     return resolves_to_cf(domain, nets) or https_fronted_by_cf(domain)
 
+NAMES = {'shopify.com': '电商平台', 'cookiebot.com': '隐私合规', 'nexusmods.com': '游戏模组', 'bluehost.com': '主机服务', 'glassdoor.com': '求职平台', 'jimdo.com': '建站平台', 'sage.com': '企业软件', 'store.ubi.com': '育碧商店', 'www.speedtest.net': '测速网', 'investor.apple.com': '苹果投资者', 'markmonitor.com': '品牌保护', 'store.epicgames.com': 'Epic商店', 'onetrust.com': '隐私管理', 'www.visa.com': '维萨卡', 'www.tpg.com': '电信运营', 'cloudflare-eth.com': '以太坊网关', 'cloudflare.dev': '开发者平台', 'cloudflare.net': '云网络', 'r2.dev': '对象存储', 'pages.dev': '页面托管', 'cdnjs.com': '脚本库', 'cloudflare-ech.com': '加密握手', 'skk.moe': '个人站点', 'bestcf.030101.xyz': '优选入口甲', 'cf.877774.xyz': '优选入口乙', 'cf.090227.xyz': '优选入口丙', 'cloudflare.seeck.cn': '三网优选', 'ctcc.cloudflare.seeck.cn': '电信优选', 'cmcc.cloudflare.seeck.cn': '移动优选', 'cucc.cloudflare.seeck.cn': '联通优选', 'icook.hk': '港区优选', 'saas.sin.fan': '新嘉优选', 'frost29.cf.090227.xyz': '霜冻优选', 'nrtcfdns.zone.id': '东京优选', 'nrt.xxxxxxx.nyc.mn': '东京备用'}
+
+
 def main():
     nets = cf_networks()
     seeds = [l.strip() for l in open("domains.txt") if l.strip() and not l.startswith("#")]
@@ -82,8 +85,9 @@ def main():
     for d in seeds:
         (ok if is_cf_fronted(d, nets) else bad).append(d)
     with open("best-cf-domain.txt", "w") as f:
-        for i, d in enumerate(ok, 1):
-            f.write(f"{d}:443#优选域名{i:02d}\n")
+        for d in ok:
+            f.write(f"{d}:443#{NAMES.get(d, '优选域名')}
+")
     print(f"ok={len(ok)} dropped={len(bad)} {bad}")
     if not ok:
         sys.exit(1)
