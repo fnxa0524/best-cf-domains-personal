@@ -75,7 +75,7 @@ def https_fronted_by_cf(domain):
 def is_cf_fronted(domain, nets):
     return resolves_to_cf(domain, nets) or https_fronted_by_cf(domain)
 
-NAMES = {'shopify.com': '电商平台', 'cookiebot.com': '隐私合规', 'nexusmods.com': '游戏模组', 'bluehost.com': '主机服务', 'glassdoor.com': '求职平台', 'jimdo.com': '建站平台', 'sage.com': '企业软件', 'store.ubi.com': '育碧商店', 'www.speedtest.net': '测速网', 'investor.apple.com': '苹果投资者', 'markmonitor.com': '品牌保护', 'store.epicgames.com': 'Epic商店', 'onetrust.com': '隐私管理', 'www.visa.com': '维萨卡', 'www.tpg.com': '电信运营', 'cloudflare-eth.com': '以太坊网关', 'cloudflare.dev': '开发者平台', 'cloudflare.net': '云网络', 'r2.dev': '对象存储', 'pages.dev': '页面托管', 'cdnjs.com': '脚本库', 'cloudflare-ech.com': '加密握手', 'skk.moe': '个人站点', 'bestcf.030101.xyz': '优选入口甲', 'cf.877774.xyz': '优选入口乙', 'cf.090227.xyz': '优选入口丙', 'cloudflare.seeck.cn': '三网优选', 'ctcc.cloudflare.seeck.cn': '电信优选', 'cmcc.cloudflare.seeck.cn': '移动优选', 'cucc.cloudflare.seeck.cn': '联通优选', 'icook.hk': '港区优选', 'saas.sin.fan': '新嘉优选', 'frost29.cf.090227.xyz': '霜冻优选', 'nrtcfdns.zone.id': '东京优选', 'nrt.xxxxxxx.nyc.mn': '东京备用'}
+NAMES = {'cloudflare.seeck.cn': '【运营商】三网', 'ctcc.cloudflare.seeck.cn': '【运营商】电信', 'cmcc.cloudflare.seeck.cn': '【运营商】移动', 'cucc.cloudflare.seeck.cn': '【运营商】联通', 'icook.hk': '【民间】港区', 'saas.sin.fan': '【民间】新嘉', 'nrtcfdns.zone.id': '【民间】东京', 'frost29.cf.090227.xyz': '【民间】霜冻', 'cloudflare.dev': '【官方】开发者', 'pages.dev': '【官方】页面托管', 'cdnjs.com': '【官方】脚本库', 'shopify.com': '【大站】电商', 'www.speedtest.net': '【大站】测速', 'www.visa.com': '【大站】维萨', 'store.epicgames.com': '【大站】Epic', 'store.ubi.com': '【大站】育碧', 'investor.apple.com': '【大站】苹果', 'glassdoor.com': '【大站】求职'}
 
 
 def main():
