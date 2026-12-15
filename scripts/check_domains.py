@@ -82,8 +82,8 @@ def main():
     for d in seeds:
         (ok if is_cf_fronted(d, nets) else bad).append(d)
     with open("best-cf-domain.txt", "w") as f:
-        for d in ok:
-            f.write(f"{d}:443#优选 | {d}\n")
+        for i, d in enumerate(ok, 1):
+            f.write(f"{d}:443#优选域名{i:02d}\n")
     print(f"ok={len(ok)} dropped={len(bad)} {bad}")
     if not ok:
         sys.exit(1)
