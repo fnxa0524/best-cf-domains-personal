@@ -75,7 +75,7 @@ def https_fronted_by_cf(domain):
 def is_cf_fronted(domain, nets):
     return resolves_to_cf(domain, nets) or https_fronted_by_cf(domain)
 
-NAMES = {'cloudflare.seeck.cn': '【运营商】三网', 'ctcc.cloudflare.seeck.cn': '【运营商】电信', 'cmcc.cloudflare.seeck.cn': '【运营商】移动', 'cucc.cloudflare.seeck.cn': '【运营商】联通', 'icook.hk': '【民间】港区', 'saas.sin.fan': '【民间】新嘉', 'nrtcfdns.zone.id': '【民间】东京', 'frost29.cf.090227.xyz': '【民间】霜冻', 'cloudflare.dev': '【官方】开发者', 'pages.dev': '【官方】页面托管', 'cdnjs.com': '【官方】脚本库', 'shopify.com': '【大站】电商', 'www.speedtest.net': '【大站】测速', 'www.visa.com': '【大站】维萨', 'store.epicgames.com': '【大站】Epic', 'store.ubi.com': '【大站】育碧', 'investor.apple.com': '【大站】苹果', 'glassdoor.com': '【大站】求职'}
+NAMES = {'cloudflare.seeck.cn': '优选-三网', 'ctcc.cloudflare.seeck.cn': '优选-电信', 'cmcc.cloudflare.seeck.cn': '优选-移动', 'cucc.cloudflare.seeck.cn': '优选-联通', 'icook.hk': '优选-港区', 'saas.sin.fan': '优选-新嘉', 'nrtcfdns.zone.id': '优选-东京', 'frost29.cf.090227.xyz': '优选-霜冻', 'cloudflare.dev': '优选-开发者', 'pages.dev': '优选-页面托管', 'cdnjs.com': '优选-脚本库', 'shopify.com': '优选-电商', 'www.speedtest.net': '优选-测速', 'www.visa.com': '优选-维萨', 'store.epicgames.com': '优选-Epic', 'store.ubi.com': '优选-育碧', 'investor.apple.com': '优选-苹果', 'glassdoor.com': '优选-求职'}
 
 
 def main():
