@@ -86,8 +86,7 @@ def main():
         (ok if is_cf_fronted(d, nets) else bad).append(d)
     with open("best-cf-domain.txt", "w") as f:
         for d in ok:
-            f.write(f"{d}:443#{NAMES.get(d, '优选域名')}
-")
+            f.write(f"{d}:443#{NAMES.get(d, '优选域名')}\n")
     print(f"ok={len(ok)} dropped={len(bad)} {bad}")
     if not ok:
         sys.exit(1)
